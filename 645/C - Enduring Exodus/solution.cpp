@@ -254,70 +254,37 @@ ll get_sum(ll k, ll m) {
  
 // ======================================SOLVE====================================================================
  
-int dist(int left, int right, int mid, vector<int> &op)
-{
-    return max(abs(op[left] - op[mid]), abs(op[right] - op[mid]));
+int dist(int l,int r,vector<int> &a,int mid){
+    return max(abs(a[l]-a[mid]),abs(a[r]-a[mid]));
 }
- 
-void solve()
-{
-    int n, k;
-    cin >> n >> k;
+void solve() {
+    ll n,k;
+    cin>>n>>k;
     k++;
-    // k++ because John needs a room too: k cows + himself = k+1 rooms to pick.
- 
     string s;
-    cin >> s;
+    cin>>s;
  
-    // op = sorted positions of all free rooms ('0'). Everything below works in
-    // index-space over op; op[] converts back to real corridor positions.
-    vector<int> op;
-    for (int i = 0; i < n; i++)
-        if (s[i] == '0')
-            op.push_back(i);
+    vector<int> a;
  
-    int ans = 1e9, mid = 0;
- 
-    // Why only CONTIGUOUS windows of op: fix John's room, and the best k cow
-    // rooms are simply the k free rooms nearest to him — which is a contiguous
-    // block of op containing his index. So sliding a fixed-size window of k+1
-    // over op covers every candidate optimum.
-    for (int i = k - 1; i < (int)op.size(); i++)
-    {
-        int l = i - k + 1; // window is op[l..r], exactly k+1 rooms
-        int r = i;
- 
-        // As the window slides right, mid may have fallen behind its left edge.
-        // Catch it up — effectively mid = max(mid, l). mid never moves BACKWARD,
-        // which is the whole basis of the linear bound below.
-        while (mid < l)
-            mid++;
- 
-        // Pick John's room inside the window.
-        // As mid increases: (op[mid] - op[l]) rises and (op[r] - op[mid]) falls,
-        // so their max is a convex "valley" in mid. Walking right while the
-        // value strictly improves therefore lands on the global minimum, not
-        // just a local one.
-        while (mid < r)
-        {
-            if (dist(l, r, mid, op) > dist(l, r, mid + 1, op))
-                mid++;
-            else
-                break; // bottom of the valley reached
-        }
- 
-        // The valley's location is monotone: widening both window edges to the
-        // right can only push the optimal mid rightward. That is why the
-        // previous window's mid is a valid starting point and never needs
-        // rewinding — the two-pointer invariant.
-        ans = min(ans, dist(l, r, mid, op));
+    for(int i=0;i<n;i++){
+        if(s[i]=='0') a.pb(i);
     }
+    int ans=1e9;
+    int mid=0;
+   for(int i=k-1;i<(int)a.size();i++){
+    int l = i-k+1;
+    int r=i;
+    while(mid<l) mid++;
+    while(mid<r){
+    if(dist(l,r,a,mid)>dist(l,r,a,mid+1)) mid++;
+    else break;
+    }
+    ans=min(ans,dist(l,r,a,mid));
+   }
  
-    cout << ans << endl;
+  cout<<ans<<endl;
+ 
 }
- 
-// Time Complexity: O(n)
-// Space Complexity: O(n)
  
 // ========== MAIN ==========
  
