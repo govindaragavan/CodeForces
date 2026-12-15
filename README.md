@@ -6,14 +6,14 @@
 
 | Total Problems | Topics |
 |---|---|
-| 161 | 23 |
+| 162 | 23 |
 
 ---
 
 ## 📂 Topic-Wise Problems
 
 - [*special](#special) (1)
-- [Uncategorized](#uncategorized) (12)
+- [Uncategorized](#uncategorized) (13)
 - [binary search](#binary-search) (7)
 - [bitmasks](#bitmasks) (4)
 - [brute force](#brute-force) (28)
@@ -59,6 +59,7 @@
 | 2293A | [Sticky Key](https://codeforces.com/contest/2293/problem/A) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/govindaragavan/CodeForces/blob/HEAD/2293/A%20-%20Sticky%20Key/solution.cpp) |
 | 2293B | [Divisibility and XOR](https://codeforces.com/contest/2293/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/govindaragavan/CodeForces/blob/HEAD/2293/B%20-%20Divisibility%20and%20XOR/solution.cpp) |
 | 2297A | [Insert a Number](https://codeforces.com/contest/2297/problem/A) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/govindaragavan/CodeForces/blob/HEAD/2297/A%20-%20Insert%20a%20Number/solution.cpp) |
+| 2297C | [MEX and XOR](https://codeforces.com/contest/2297/problem/C) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/govindaragavan/CodeForces/blob/HEAD/2297/C%20-%20MEX%20and%20XOR/solution.cpp) |
 | 106669B | [The First Case](https://codeforces.com/contest/106669/problem/B) | Unrated | [C++17 (GCC 7-32)](https://github.com/govindaragavan/CodeForces/blob/HEAD/106669/B%20-%20The%20First%20Case/solution.cpp) |
 
 ### binary search
