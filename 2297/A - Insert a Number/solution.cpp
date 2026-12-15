@@ -297,7 +297,7 @@ void solve() {
  
             cost+=max(pref[k], (ll)x);
  
-            for (int j = k + 1; j <= i; j++)
+            for (int j=k+ 1;j<=i;j++)
                 cost+=max(pref[j], (ll)x);
  
             ans=max(ans, cost);
